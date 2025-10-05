@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OXOO! Museum Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- zustand/vanilla. Если offline — логика всё равно использует localStorage -->
+  <script src="https://unpkg.com/zustand/vanilla/vanilla.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Header (reusable) -->
+    <header class="site-header" role="banner">
+      <div class="header-left">
+        <button id="burger" class="burger" aria-label="Open menu">☰</button>
+        <div class="brand" id="brand" role="heading" aria-level="1">OXOO! Museum</div>
+      </div>
+
+      <div class="header-right">
+        <select id="lang-switch" aria-label="Language switch" title="Language">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+          <option value="ky">KY</option>
+        </select>
+
+        <div id="auth-area" class="auth-area">
+          <button id="auth-btn" class="btn-ghost">Войти</button>
+          <img id="user-avatar" class="avatar hidden" src="" alt="avatar" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Offcanvas nav (right) -->
+    <aside id="offcanvas" class="offcanvas hidden" aria-hidden="true">
+      <button id="close-offcanvas" class="close-offcanvas" aria-label="Close menu">✕</button>
+      <nav>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/museum">Museum</a></li>
+          <li><a href="#/add-story">Add Story</a></li>
+          <li><a href="#/calendar">Calendar</a></li>
+          <li><a href="#/profile">Profile</a></li>
+          <li><a href="#/auth">Login / Register</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main app content -->
+    <main id="main" role="main"></main>
+
+    <!-- Footer (reusable) -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-grid">
+        <div>
+          <h3>OXOO!</h3>
+          <p class="muted">Building knowledge scaffolding for the future.</p>
+        </div>
+        <div>
+          <h4>Contacts</h4>
+          <p class="muted">email@oxoo.kg</p>
+        </div>
+        <div>
+          <h4>Social Medias</h4>
+          <p class="muted">@oxoo_museum</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© OXOO! Museum - All rights reserved.</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
